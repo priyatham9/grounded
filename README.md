@@ -3,7 +3,7 @@
 [![docs](https://github.com/priyatham9/grounded/actions/workflows/links.yml/badge.svg)](https://github.com/priyatham9/grounded/actions/workflows/links.yml)
 [![site](https://img.shields.io/badge/site-research%20programme-1E40AF)](https://grounded-chi-five.vercel.app/)
 
-Landing site for a research programme on grounded reasoning for safety-critical AI in EHS and process industries. It presents the programme's findings and links seven repositories. The programme is in draft status. The bundled paper has 197 references; 197 of the 197 were re-checked on 2026-10-28, 2026-10-29 and 2026-10-30: 106 verified, 21 corrected, 4 with a reworded sentence, 55 with metadata matched but the citing sentence not yet read against the source, and 11 unreachable from the sandbox; see the [reference ledger](docs/references-paper.csv). All 45 references in the standalone OSHA paper were verified on 2026-10-27 (each resolves, its metadata matches the publisher record, and the citing sentence matches the source); see the [reference ledger](docs/references-osha.csv). No external peer review has been conducted on either paper.
+Landing site for a research programme on grounded reasoning for safety-critical AI in EHS and process industries. It presents the programme's findings and links seven repositories. The programme is in draft status. The bundled paper has 197 references; 197 of the 197 were re-checked on 2026-10-28, 2026-10-29 and 2026-10-30: 106 verified, 21 corrected, 4 with a reworded sentence, 55 with metadata matched but the citing sentence not yet read against the source, and 11 unreachable from the sandbox; see the [reference ledger](docs/references-paper.csv). The standalone OSHA paper's [October 27, 2026 audit](docs/references-osha.csv) covers 45 references. It records the source consulted, what that source supports and any edits. A catalog or abstract check is not a full-text check; the Tucker et al. chapter was traced through a citing review and the book's WorldCat record. No external peer review has been conducted on either paper.
 
 The site at `docs/index.html` is a static page with no build step and no runtime
 dependencies. It presents the programme's findings, links the
@@ -62,8 +62,8 @@ No build step, JavaScript or external font downloads are required for the landin
 Draft. Empirical figures on the page come from real public OSHA Injury Tracking
 Application data. The bundled paper has 197 references; 197 of the 197 were re-checked on 2026-10-28, 2026-10-29 and 2026-10-30: 106 verified, 21 corrected, 4 with a reworded sentence, 55 with metadata matched but the citing sentence not yet read against the source, and 11 unreachable from the sandbox. Results and fixes are in
 [docs/references-paper.csv](docs/references-paper.csv). The standalone
-OSHA paper's 45 references were verified on 2026-10-27: 45 of 45 resolve and match
-their sources, with corrections recorded in
+OSHA paper's 45 reference checks include indirect evidence; the checks, limitations
+and corrections are recorded in
 [docs/references-osha.csv](docs/references-osha.csv). No external peer review has been
 conducted. The page says so on itself.
 
