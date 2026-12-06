@@ -1264,19 +1264,18 @@ A filing fails the plausibility screen when reported hours per employee fall out
 grid ships with the repository.</li>
 <li><strong>What it measures.</strong> What employers filed, not what happened at the
 workplace. Associations reported here are not causes.</li>
-<li><strong>Citations.</strong> All %d citation keys used in the text resolve to a
-reference below, each checked against a primary or publisher-of-record source.%s</li>
-<li><strong>References verified on 2026-10-27.</strong> All %d references were re-checked
-on 2026-10-27: each one exists and resolves, its metadata matches the publisher record, and
-the sentence citing it says what the source says. Five entries had wrong or unconfirmable
-metadata corrected, six more gained missing issue, page or DOI details, eight sentences were
-reworded to match their sources, and none was removed. The
-<a href="references-osha.csv">reference ledger</a> lists every check. This is a
-reference check by the author, not external peer review; the paper has not been peer
-reviewed.</li>
+<li><strong>Citations.</strong> All citation keys used in the text link to entries in the
+bibliography. Internal links do not establish that a source supports a claim.%s</li>
+<li><strong>What was checked.</strong> The author's October 27, 2026
+<a href="references-osha.csv">reference ledger</a> records %d entries and distinguishes
+how each was checked from what it supports. Evidence ranges from full text to abstracts,
+catalog records and indirect checks. For example, the title of the
+<a href="#ref-tucker2000">Tucker et al. chapter</a> was checked through a citing review
+and the book's WorldCat record, not the chapter text. Some claims were only partly
+supported; see the recorded qualifications and edits. This is not external peer review.</li>
 </ul>
 </div>
-</div></section>""" % (n_refs, (" %d entries carry a verification note saying what that check found." % n_notes) if n_notes else "", n_refs)
+</div></section>""" % ((" %d entries carry a verification note saying what that check found." % n_notes) if n_notes else "", n_refs)
 
 
 def _ledger_summary(n_refs):
@@ -1361,8 +1360,8 @@ PROFILES = {
         "ld_about": "OSHA injury-rate data quality and the exposure-hours denominator",
         "meta3": ("Filings analysed", "2,801,064"),
         "status": "osha",
-        "refs_note": ('Every reference below was checked against a primary or publisher-of-record source, '
-                      'and the evidence URL for each check lives in <code>paper/citations_verified.json</code>.'),
+        "refs_note": ('The <a href="references-osha.csv">OSHA reference ledger</a> records the '
+                      'source consulted, limits on claim support and editorial action for each entry.'),
         "next": ("https://ehs-osha-analysis.vercel.app/", "OSHA data quality project &#x2197;"),
     },
 }
