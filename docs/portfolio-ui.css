@@ -60,3 +60,11 @@ body .pc-reports a{display:grid;grid-template-columns:minmax(175px,1fr) 2fr;gap:
 .pc-reports a span{color:var(--pm)}
 body .pc-reports a:hover{background:var(--pw)}
 @media(max-width:620px){body .pc-reports a{grid-template-columns:1fr;gap:5px}}
+html[data-theme=dark] :is(.w-plate,#plant-summary,.ev-feature.audit-entry){background:var(--pb);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark] #plant-summary span{color:var(--pm)}
+html[data-theme=dark] .w-plate button{background:var(--pw);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark] .w-plate button:is(:hover,[aria-pressed=true]){background:var(--pac);color:#101624}
+@media(max-width:600px){html[data-layout=report] .topbar .demo-chip{display:none}html[data-layout=report] .topbar .top-right{gap:6px}html[data-layout=report] .crumb{font-size:11px}}
+
+html[data-theme=dark][data-layout=plain] body :is(.ev-feature.audit-entry,.ev-index.ev-index) a,html[data-theme=dark][data-layout=plain] body .primary{background:var(--pac);color:#10141c}
+html[data-theme=dark][data-layout=plain]{--pale:var(--pw);--paper-light:var(--pb);--navy:var(--pf)}

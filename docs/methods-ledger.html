@@ -123,7 +123,7 @@ h3{font-size:1.15rem;margin:26px 0 8px}
  <div class="wrap intro">
   <span class="label">Grounded &middot; rigour</span>
   <h1>Methods and limitations ledger.</h1>
-  <p>19 methods across 7 repositories and 111 stated assumptions and limitations. Each line links to the file in the owning repository where it is stated and quotes the sentence. Nothing here is new analysis: the ledger restates what each repository already says about itself, and <code>tools/check_ledger.py</code> fails if a linked file or a quoted sentence is missing from the repository's public GitHub copy.</p>
+  <p>19 methods across 7 repositories and 111 stated assumptions and limitations. Each entry links to a public source or a dated excerpt. Three analytics tools have private repositories. Their links show previously published passages checked against the original files on 23 December 2026. The checker compares quotes with those snapshots or the current public sources.</p>
   <div class="btns">
    <a class="btn primary" href="methods-ledger.json">Machine-readable JSON</a>
    <a class="btn" href="https://github.com/priyatham9/grounded/blob/main/tools/check_ledger.py">Checker</a>
@@ -295,11 +295,11 @@ h3{font-size:1.15rem;margin:26px 0 8px}
    <p class="m">Calibration of a confidence score: Brier score against the base-rate reference, ten-bin equal-width expected calibration error and a reliability table, with cluster-bootstrap intervals. Method described in <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>The metrics treat the confidence as a probability, so values outside [0, 1] are rejected, not rescaled. <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a><q>the code rejects values outside [0, 1] instead of rescaling them</q></li>
+    <li>A score between zero and one need not estimate the probability of a correct answer. <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a><q>The metrics require numbers in [0, 1], but that numerical condition does not establish probability semantics.</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>Calibration is computable only for TF-IDF: BM25, BM25+ and RRF scores are not probability-scale, and random_floor and oracle report no confidence. <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a><q>Brier and ECE are therefore not computed for BM25, BM25+ or RRF</q></li>
+    <li>TF-IDF cosine is a hypothetical probability here. Brier and ECE were not computed for BM25, BM25+ or RRF. RRF was excluded by design. <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a><q>RRF scores (roughly 0.032 to 0.033 here) are also within [0, 1]; excluding them is a diagnostic scope choice, not a range restriction.</q></li>
     <li>ECE is biased upward on small samples and is a coarse summary here (6 of 10 bins occupied). <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/methodology.md">ehs-ai-grounding-eval/docs/methodology.md</a><q>ECE depends on the bin count and is biased upward on small samples</q></li>
     <li>TF-IDF&#x27;s reliability bins are sparse and the curve is not monotone. <a href="https://github.com/priyatham9/ehs-ai-grounding-eval/blob/main/docs/results.md">ehs-ai-grounding-eval/docs/results.md</a><q>**The bins are sparse.**</q></li>
    </ul>
@@ -324,86 +324,86 @@ h3{font-size:1.15rem;margin:26px 0 8px}
   <h2 id="ehs-benchmarks">ehs-benchmarks</h2>
   <div class="card" id="bm-peer-benchmarks">
    <h3>bm-peer-benchmarks</h3>
-   <p class="m">Peer-group TRIR and DART benchmarks from OSHA Injury Tracking Application establishment records (CY2023-CY2025), compared within industry peer groups. Method described in <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a>.</p>
+   <p class="m">Peer-group TRIR and DART benchmarks from OSHA Injury Tracking Application establishment records (CY2023-CY2025), compared within industry peer groups. Method described in <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>Comparisons are made within a peer group, never against the site-wide total. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>Compare within a peer group, never against the site-wide total.</q></li>
+    <li>Comparisons are made within a peer group, never against the site-wide total. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>Compare within a peer group, never against the site-wide total.</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>ITA is not a random sample; its aggregate rate runs above the BLS national figure. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>**ITA is not a random sample.**</q></li>
-    <li>Everything is self-reported and unaudited; under-recording is a known, unmeasured problem. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>Under-recording is a known, unmeasured problem.</q></li>
-    <li>The plausibility test catches unit errors, not scope errors. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>**The plausibility test catches unit errors, not scope errors.**</q></li>
-    <li>Year-over-year is not a fixed panel; trends conflate real change with who reported. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>Sector trends conflate real change with changes in who reported</q></li>
-    <li>OIICS codes are model-predicted by OSHA, not human-assigned. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>**OIICS codes are model-predicted by OSHA**</q></li>
-    <li>Single-establishment rates are noisy. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/README.md">ehs-benchmarks/README.md</a><q>**Single-establishment rates are noisy.**</q></li>
+    <li>ITA is not a random sample; its aggregate rate runs above the BLS national figure. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>**ITA is not a random sample.**</q></li>
+    <li>Everything is self-reported and unaudited; under-recording is a known, unmeasured problem. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>Under-recording is a known, unmeasured problem.</q></li>
+    <li>The plausibility test catches unit errors, not scope errors. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>**The plausibility test catches unit errors, not scope errors.**</q></li>
+    <li>Year-over-year is not a fixed panel; trends conflate real change with who reported. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>Sector trends conflate real change with changes in who reported</q></li>
+    <li>OIICS codes are model-predicted by OSHA, not human-assigned. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>**OIICS codes are model-predicted by OSHA**</q></li>
+    <li>Single-establishment rates are noisy. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/README.md.txt">ehs-benchmarks/README.md</a><q>**Single-establishment rates are noisy.**</q></li>
    </ul>
   </div>
   <div class="card" id="bm-shrinkage">
    <h3>bm-shrinkage</h3>
-   <p class="m">Empirical-Bayes Gamma-Poisson shrinkage of small-establishment rates toward a 2-digit NAICS peer rate (method-of-moments prior), alongside exact Garwood intervals. Method described in <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a>.</p>
+   <p class="m">Empirical-Bayes Gamma-Poisson shrinkage of small-establishment rates toward a 2-digit NAICS peer rate (method-of-moments prior), alongside exact Garwood intervals. Method described in <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>Establishment true rates are Gamma-distributed within a peer group and cases are Poisson. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>Each establishment has a true rate lambda drawn from a peer-group Gamma</q></li>
-    <li>The credible interval is only as good as the Gamma-Poisson assumption and the peer-group definition. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>It is only as good as the Gamma-Poisson assumption and the peer-group definition</q></li>
+    <li>Establishment true rates are Gamma-distributed within a peer group and cases are Poisson. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>Each establishment has a true rate lambda drawn from a peer-group Gamma</q></li>
+    <li>The credible interval is only as good as the Gamma-Poisson assumption and the peer-group definition. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>It is only as good as the Gamma-Poisson assumption and the peer-group definition</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>The fitted dispersion absorbs reporting error, so it is an upper-side estimate of true rate heterogeneity. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>it is an upper-side estimate of true rate heterogeneity</q></li>
-    <li>The method-of-moments estimate treats mu as known, so it is slightly biased in small groups; only sectors with at least 300 establishments are fitted. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>so it is slightly biased in small groups</q></li>
-    <li>For any single establishment shrinkage can move the estimate away from the truth. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>for any single establishment it can move the estimate away from the truth</q></li>
-    <li>The committed fit uses single-establishment records for 2024 only. <a href="https://github.com/priyatham9/ehs-benchmarks/blob/master/docs/method-shrinkage.md">ehs-benchmarks/docs/method-shrinkage.md</a><q>The committed fit uses single-establishment records only</q></li>
+    <li>The fitted dispersion absorbs reporting error, so it is an upper-side estimate of true rate heterogeneity. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>it is an upper-side estimate of true rate heterogeneity</q></li>
+    <li>The method-of-moments estimate treats mu as known, so it is slightly biased in small groups; only sectors with at least 300 establishments are fitted. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>so it is slightly biased in small groups</q></li>
+    <li>For any single establishment shrinkage can move the estimate away from the truth. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>for any single establishment it can move the estimate away from the truth</q></li>
+    <li>The committed fit uses single-establishment records for 2024 only. <a href="https://grounded-chi-five.vercel.app/sources/ehs-benchmarks/docs/method-shrinkage.md.txt">ehs-benchmarks/docs/method-shrinkage.md</a><q>The committed fit uses single-establishment records only</q></li>
    </ul>
   </div>
   <h2 id="ehs-chemical-peers">ehs-chemical-peers</h2>
   <div class="card" id="cp-linked-peer-analysis">
    <h3>cp-linked-peer-analysis</h3>
-   <p class="m">Address-based linkage of EPA RMP facilities to OSHA Form 300A and Severe Injury Reports, descriptive group comparisons, within-band Spearman rank stability and an exact-Poisson funnel-style peer band. Method described in <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a>.</p>
+   <p class="m">Address-based linkage of EPA RMP facilities to OSHA Form 300A and Severe Injury Reports, descriptive group comparisons, within-band Spearman rank stability and an exact-Poisson funnel-style peer band. Method described in <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>RMP release coverage assumes continuous observation between the first submission (less five years) and the last. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>our observation window assumes continuous coverage between the first submission</q></li>
+    <li>RMP release coverage assumes continuous observation between the first submission (less five years) and the last. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>our observation window assumes continuous coverage between the first submission</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>Join error: no shared identifier; only 48.83% of RMP plants join to an injury filing, and joined plants are not a random sample. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>Only 48.83% of RMP plants join to an injury filing</q></li>
-    <li>Confounding: one-way breakdowns with no adjustment. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>No adjustment is made.</q></li>
-    <li>No hypothesis tests or confidence intervals are reported for group comparisons; small cells rest on a few dozen events. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>We report counts rather than tests</q></li>
-    <li>Release history is partly mechanical and may reflect reporting behaviour. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>may reflect reporting behaviour rather than underlying hazard</q></li>
-    <li>All three sources are self-reported by employers. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>All three sources are filed by employers.</q></li>
-    <li>Not suitable for enforcement or for ranking plants for public blame. <a href="https://github.com/priyatham9/ehs-chemical-peers/blob/main/docs/paper.md">ehs-chemical-peers/docs/paper.md</a><q>it is not suitable for enforcement or for ranking plants for public blame</q></li>
+    <li>Join error: no shared identifier; only 48.83% of RMP plants join to an injury filing, and joined plants are not a random sample. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>Only 48.83% of RMP plants join to an injury filing</q></li>
+    <li>Confounding: one-way breakdowns with no adjustment. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>No adjustment is made.</q></li>
+    <li>No hypothesis tests or confidence intervals are reported for group comparisons; small cells rest on a few dozen events. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>We report counts rather than tests</q></li>
+    <li>Release history is partly mechanical and may reflect reporting behaviour. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>may reflect reporting behaviour rather than underlying hazard</q></li>
+    <li>All three sources are self-reported by employers. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>All three sources are filed by employers.</q></li>
+    <li>Not suitable for enforcement or for ranking plants for public blame. <a href="https://grounded-chi-five.vercel.app/sources/ehs-chemical-peers/docs/paper.md.txt">ehs-chemical-peers/docs/paper.md</a><q>it is not suitable for enforcement or for ranking plants for public blame</q></li>
    </ul>
   </div>
   <h2 id="ehs-capitals-calculator">ehs-capitals-calculator</h2>
   <div class="card" id="cc-cost-benefit-model">
    <h3>cc-cost-benefit-model</h3>
-   <p class="m">Four-line cost-benefit model (annual benefit, residual cost, payback, ROI) with tornado sensitivity, breakeven views and seeded uniform Monte Carlo over assumed input ranges. Method described in <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a>.</p>
+   <p class="m">Four-line cost-benefit model (annual benefit, residual cost, payback, ROI) with tornado sensitivity, breakeven views and seeded uniform Monte Carlo over assumed input ranges. Method described in <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>Input ranges are assumptions: the default 30% half-width is a placeholder, not a finding. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>The 30% is a placeholder, not a finding.</q></li>
-    <li>Uniform sampling treats all values in a range as equally plausible and independent. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>Uniform sampling treats all values in a range as equally plausible and independent</q></li>
+    <li>Input ranges are assumptions: the default 30% half-width is a placeholder, not a finding. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>The 30% is a placeholder, not a finding.</q></li>
+    <li>Uniform sampling treats all values in a range as equally plausible and independent. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>Uniform sampling treats all values in a range as equally plausible and independent</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>ROI is cumulative benefit over investment, not net return. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**ROI here is cumulative benefit over investment, not net return.**</q></li>
-    <li>Risk reduction is an input the user supplies; it is the largest weakness of the model. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**Risk reduction is an input you supply, not something the tool knows.**</q></li>
-    <li>Nothing is discounted, so long-horizon ROI is overstated; there is no NPV or IRR. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**Nothing is discounted.**</q></li>
-    <li>Benefits are assumed flat and permanent over the horizon. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**Benefits are assumed flat and permanent.**</q></li>
-    <li>Adding cost lines can never weaken the case, by construction. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**Counting more cost can never weaken the case, by construction.**</q></li>
-    <li>Monte Carlo propagates uncertainty but does not reduce it. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>**Monte Carlo propagates uncertainty; it does not reduce it.**</q></li>
+    <li>ROI is cumulative benefit over investment, not net return. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**ROI here is cumulative benefit over investment, not net return.**</q></li>
+    <li>Risk reduction is an input the user supplies; it is the largest weakness of the model. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**Risk reduction is an input you supply, not something the tool knows.**</q></li>
+    <li>Nothing is discounted, so long-horizon ROI is overstated; there is no NPV or IRR. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**Nothing is discounted.**</q></li>
+    <li>Benefits are assumed flat and permanent over the horizon. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**Benefits are assumed flat and permanent.**</q></li>
+    <li>Adding cost lines can never weaken the case, by construction. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**Counting more cost can never weaken the case, by construction.**</q></li>
+    <li>Monte Carlo propagates uncertainty but does not reduce it. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>**Monte Carlo propagates uncertainty; it does not reduce it.**</q></li>
    </ul>
   </div>
   <div class="card" id="cc-heat-index">
    <h3>cc-heat-index</h3>
-   <p class="m">NWS heat index (Steadman simple formula then Rothfusz regression with low- and high-humidity adjustments) checked against the heat-index triggers of OSHA&#x27;s proposed heat rule. Method described in <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a>.</p>
+   <p class="m">NWS heat index (Steadman simple formula then Rothfusz regression with low- and high-humidity adjustments) checked against the heat-index triggers of OSHA&#x27;s proposed heat rule. Method described in <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a>.</p>
    <h4>Assumptions</h4>
    <ul>
-    <li>NWS values assume shade. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>NWS values assume shade;</q></li>
+    <li>NWS values assume shade. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>NWS values assume shade;</q></li>
    </ul>
    <h4>Limitations and caveats</h4>
    <ul>
-    <li>WBGT omitted: the alternative WBGT triggers are not implemented because no numeric WBGT value was verified. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>the alternative WBGT triggers (NIOSH alert and exposure limits) are not, because no numeric WBGT value was verified.</q></li>
-    <li>The triggers come from a proposed rule that is not in force. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>this is a proposed rule, not in force.</q></li>
-    <li>Full sun can add up to 15 F to NWS values; not legal or medical advice. <a href="https://github.com/priyatham9/ehs-capitals-calculator/blob/main/README.md">ehs-capitals-calculator/README.md</a><q>full sun can add up to 15 F.</q></li>
+    <li>WBGT omitted: the alternative WBGT triggers are not implemented because no numeric WBGT value was verified. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>the alternative WBGT triggers (NIOSH alert and exposure limits) are not, because no numeric WBGT value was verified.</q></li>
+    <li>The triggers come from a proposed rule that is not in force. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>this is a proposed rule, not in force.</q></li>
+    <li>Full sun can add up to 15 F to NWS values; not legal or medical advice. <a href="https://grounded-chi-five.vercel.app/sources/ehs-capitals-calculator/README.md.txt">ehs-capitals-calculator/README.md</a><q>full sun can add up to 15 F.</q></li>
    </ul>
   </div>
   <h2 id="ehs-risk-sem">ehs-risk-sem</h2>

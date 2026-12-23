@@ -1,0 +1,17 @@
+ehs-benchmarks / docs/method-shrinkage.md
+Verified excerpts · 23 December 2026
+
+These passages are quoted in the public methods ledger. The full repository is private.
+https://priyatham-projects.vercel.app/ehs-benchmarks/
+
+Each establishment has a true rate lambda drawn from a peer-group Gamma
+
+It is only as good as the Gamma-Poisson assumption and the peer-group definition
+
+it is an upper-side estimate of true rate heterogeneity
+
+so it is slightly biased in small groups
+
+for any single establishment it can move the estimate away from the truth
+
+The committed fit uses single-establishment records only

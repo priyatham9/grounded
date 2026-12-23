@@ -37,6 +37,7 @@ class Fetcher:
     def __init__(self, ledger, local_root=None):
         self.base = ledger["raw_base"]
         self.refs = ledger["refs"]
+        self.snapshots = ledger.get("snapshots", [])
         self.local_root = local_root
         self.cache = {}
 
@@ -48,6 +49,11 @@ class Fetcher:
         text = None
         if self.local_root:
             p = Path(self.local_root) / repo / path
+            if p.is_file():
+                text = p.read_text(encoding="utf-8")
+        elif repo in self.snapshots:
+            # Public excerpts for private tools. --local-root checks original files.
+            p = REPO_ROOT / "docs" / "sources" / repo / (path + ".txt")
             if p.is_file():
                 text = p.read_text(encoding="utf-8")
         else:
