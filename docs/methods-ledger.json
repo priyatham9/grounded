@@ -401,16 +401,16 @@
       "method_path": "docs/methodology.md",
       "assumptions": [
         {
-          "text": "The metrics treat the confidence as a probability, so values outside [0, 1] are rejected, not rescaled.",
+          "text": "A score between zero and one need not estimate the probability of a correct answer.",
           "path": "docs/methodology.md",
-          "quote": "the code rejects values outside [0, 1] instead of rescaling them"
+          "quote": "The metrics require numbers in [0, 1], but that numerical condition does not establish probability semantics."
         }
       ],
       "caveats": [
         {
-          "text": "Calibration is computable only for TF-IDF: BM25, BM25+ and RRF scores are not probability-scale, and random_floor and oracle report no confidence.",
+          "text": "TF-IDF cosine is a hypothetical probability here. Brier and ECE were not computed for BM25, BM25+ or RRF. RRF was excluded by design.",
           "path": "docs/methodology.md",
-          "quote": "Brier and ECE are therefore not computed for BM25, BM25+ or RRF"
+          "quote": "RRF scores (roughly 0.032 to 0.033 here) are also within [0, 1]; excluding them is a diagnostic scope choice, not a range restriction."
         },
         {
           "text": "ECE is biased upward on small samples and is a coarse summary here (6 of 10 bins occupied).",
@@ -759,5 +759,10 @@
         }
       ]
     }
+  ],
+  "snapshots": [
+    "ehs-chemical-peers",
+    "ehs-capitals-calculator",
+    "ehs-benchmarks"
   ]
 }

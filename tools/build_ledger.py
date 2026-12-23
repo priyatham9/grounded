@@ -43,6 +43,8 @@ CSS = """<style id="ledger-css">
 
 
 def blob(ledger, repo, path):
+    if repo in ledger.get("snapshots", []):
+        return f"https://grounded-chi-five.vercel.app/sources/{repo}/{path}.txt"
     return ledger["blob_base"].format(repo=repo, ref=ledger["refs"][repo], path=path)
 
 
@@ -70,11 +72,7 @@ def render_main(ledger):
         "  <h1>Methods and limitations ledger.</h1>",
         (
             f"  <p>{len(ledger['rows'])} methods across {len(repos)} repositories and {n_items} "
-            "stated assumptions and limitations. Each line links to the file in the owning "
-            "repository where it is stated and quotes the sentence. Nothing here is new analysis: "
-            "the ledger restates what each repository already says about itself, and "
-            "<code>tools/check_ledger.py</code> fails if a linked file or a quoted sentence is missing "
-            "from the repository's public GitHub copy.</p>"
+            "stated assumptions and limitations. Each entry links to a public source or a dated excerpt. Three analytics tools have private repositories. Their links show previously published passages checked against the original files on 23 December 2026. The checker compares quotes with those snapshots or the current public sources.</p>"
         ),
         '  <div class="btns">',
         '   <a class="btn primary" href="methods-ledger.json">Machine-readable JSON</a>',

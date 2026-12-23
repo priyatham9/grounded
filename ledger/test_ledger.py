@@ -33,7 +33,7 @@ REPOS = {
 REQUIRED = {
     "same-coder limitation": ("ehs-human-factors-ontology", "No second coder reviewed them."),
     "Q3/Q4 uninformative intervals": ("ehs-osha-analysis", "Q3 and Q4 have very wide intervals"),
-    "calibration only for tfidf": ("ehs-ai-grounding-eval", "not computed for BM25, BM25+ or RRF"),
+    "RRF exclusion is a scope decision": ("ehs-ai-grounding-eval", "excluding them is a diagnostic scope choice, not a range restriction."),
     "quarantined items": ("ehs-ai-grounding-eval", "could not be verified"),
     "WBGT omitted": ("ehs-capitals-calculator", "WBGT triggers"),
 }
